@@ -8,7 +8,7 @@ A [Vercel AI SDK](https://ai-sdk.dev) provider for [**Voxell Forge**](https://vo
 
 ## Why Forge
 
-- **Measured research provenance.** Voxell's `Ingot-8B-R3` scored `75.98` Mean (Task) across the 41 MTEB English v2 tasks; when MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3), [engineering notes](https://voxell.ai/engineering/ingot_poured/)).
+- **Research provenance.** Voxell's research model `Ingot-8B-R3` scored `75.98` Mean (Task) across the 41 tasks of MTEB English v2. When MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3)). It is not one of the callable Forge tiers this provider exposes (`turbo`, `pro`).
 - **Two active production embedding tiers.** `turbo` (`1024d`, `$0/forever`, default) and `pro` (`2560d`, `$0.25/1M` tokens).
 - **Matryoshka Representation Learning (MRL).** Truncate `pro` (`256..2560`) or `turbo` (`256..1024`) to fewer dimensions (L2 re-normalized server-side) for up to 4x smaller, faster vector indexes, avoiding [`pgvector` `< 2000d` HNSW limits](https://voxell.ai/errors/pgvector-column-cannot-have-more-than-2000-dimensions/) and [unnormalized prefix drift](https://voxell.ai/errors/gemini-embedding-001-mrl-unnormalized-cosine-drift/).
 - **Low latency & zero-trust Sovereign VPC.** Served by a Go + CUDA engine over HTTPS and mTLS; `Forge Local` also deploys inside your customer VPC on a single-GPU instance (`< 14 GB` VRAM, `$9,995/yr` Dev / `$29,995/yr` Prod).
@@ -103,6 +103,10 @@ claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
 - **Vector Optimization & Error Diagnostics:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
 - **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/](https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
 - **Companion Vulnerability & VEX Intelligence:** Secure your `package-lock.json` and container scans with [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), and [agents.vciy.com](https://agents.vciy.com/manifest.json) (`codex mcp add vciy --url https://app.vciy.com/api/v1/mcp`).
+
+## Terms and Warranty
+
+Using the Voxell Forge API through this package is governed by the [Voxell Terms of Service](https://voxell.ai/terms/) and [Privacy Policy](https://voxell.ai/privacy/). This package, Forge and their output are provided as is, without warranty of any kind: embeddings and retrieval results can be wrong or incomplete, so check them before you rely on them.
 
 ## Citation & License
 
