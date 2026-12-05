@@ -8,7 +8,7 @@ A [Vercel AI SDK](https://ai-sdk.dev) provider for [**Voxell Forge**](https://vo
 
 ## Why Forge
 
-- **Model provenance.** Ingot-8B-R3, whose weights serve Forge's Ultra tier, scored `75.98` Mean (Task) across the 41 tasks of MTEB English v2. When MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3)). The Ultra API reads up to 2,048 tokens per input, so API results can differ from the benchmark run.
+- **Model provenance.** Ingot-8B-R3, whose weights serve Forge's Ultra tier, scored `75.98` Mean (Task) across the 41 MTEB English v2 tasks. When MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3)). The Ultra API reads up to 2,048 tokens per input, so API results can differ from the benchmark run.
 - **Two active production embedding tiers.** `turbo` (`1024d`, `$0/forever`, default) and `pro` (`2560d`, `$0.25/1M` tokens).
 - **Matryoshka Representation Learning (MRL).** Truncate `pro` (`256..2560`) or `turbo` (`256..1024`) to fewer dimensions (L2 re-normalized server-side) for up to 4x smaller, faster vector indexes, avoiding [`pgvector` `< 2000d` HNSW limits](https://voxell.ai/errors/pgvector-column-cannot-have-more-than-2000-dimensions/) and [unnormalized prefix drift](https://voxell.ai/errors/gemini-embedding-001-mrl-unnormalized-cosine-drift/).
 - **Low latency & zero-trust Sovereign VPC.** Served by a Go + CUDA engine over HTTPS and mTLS; `Forge Local` also deploys inside your customer VPC on a single-GPU instance (`< 14 GB` VRAM, `$9,995/yr` Dev / `$29,995/yr` Prod).
