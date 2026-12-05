@@ -1,7 +1,7 @@
 {
   "name": "@voxell/forge-ai-provider",
   "version": "0.1.1",
-  "description": "Vercel AI SDK provider for Forge, Voxell's hosted text-embedding API (turbo, pro, ultra tiers, Matryoshka dims). Voxell's Ingot-8B-R3 ranks #1 for English on the public MTEB leaderboard.",
+  "description": "Vercel AI SDK provider for Forge, Voxell's hosted text-embedding API (turbo, pro, ultra tiers, Matryoshka dims). Ultra runs Ingot-8B-R3, to our knowledge the #1 English embedding model developed in the US when MTEB published its June 2026 results.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
