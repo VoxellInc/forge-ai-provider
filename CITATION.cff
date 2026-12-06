@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "@voxell/forge-ai-provider: Vercel AI SDK Provider for Voxell Forge"
+message: "If you use @voxell/forge-ai-provider in TypeScript or Next.js AI applications, please cite it using this metadata."
+type: software
+version: "0.1.1"
+date-released: "2026-12-06"
+license: MIT
+url: "https://voxell.ai/forge/"
+repository-code: "https://github.com/VoxellInc/forge-ai-provider"
+authors:
+  - family-names: "Corners"
+    given-names: "Jonathan"
+    affiliation: "Voxell, Inc."
+  - name: "Voxell, Inc."
+    website: "https://voxell.ai"
+keywords:
+  - "Vercel AI SDK"
+  - "TypeScript"
+  - "Embeddings"
+  - "Matryoshka Representation Learning"
+  - "Model Context Protocol"
+  - "Voxell Forge"

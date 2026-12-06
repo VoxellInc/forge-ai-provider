@@ -8,11 +8,11 @@ A [Vercel AI SDK](https://ai-sdk.dev) provider for [**Voxell Forge**](https://vo
 
 ## Why Forge
 
-- **Benchmark-leading provenance.** Voxell's `Ingot-8B-R3` ranks #1 for English on the public MTEB leaderboard (English v2), with a `75.98` mean task score across 41 tasks. See the [model card](https://huggingface.co/JCorners/Ingot-8B-R3).
+- **Measured research provenance.** Voxell's `Ingot-8B-R3` scored `75.98` Mean (Task) across the 41 MTEB English v2 tasks; when MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3), [engineering notes](https://voxell.ai/engineering/ingot_poured/)).
 - **Two active production embedding tiers.** `turbo` (`1024d`, `$0/forever`, default) and `pro` (`2560d`, `$0.25/1M` tokens).
-- **Matryoshka Representation Learning (MRL).** Truncate `pro` (`256..2560`) or `turbo` (`256..1024`) to fewer dimensions (L2 re-normalized server-side) for up to 4x smaller, faster vector indexes.
+- **Matryoshka Representation Learning (MRL).** Truncate `pro` (`256..2560`) or `turbo` (`256..1024`) to fewer dimensions (L2 re-normalized server-side) for up to 4x smaller, faster vector indexes, avoiding [`pgvector` `< 2000d` HNSW limits](https://voxell.ai/errors/pgvector-column-cannot-have-more-than-2000-dimensions/) and [unnormalized prefix drift](https://voxell.ai/errors/gemini-embedding-001-mrl-unnormalized-cosine-drift/).
 - **Low latency & zero-trust Sovereign VPC.** Served by a Go + CUDA engine over HTTPS and mTLS; `Forge Local` also deploys inside your customer VPC on a single-GPU instance (`< 14 GB` VRAM, `$9,995/yr` Dev / `$29,995/yr` Prod).
-- **Start free.** `turbo` is `$0/forever` with no card at [dash.voxell.ai](https://dash.voxell.ai).
+- **Start free or self-provision via ZeroClick.** `turbo` is `$0/forever` with no card at [dash.voxell.ai](https://dash.voxell.ai), or autonomous agents can self-provision keys via [agents.voxell.ai](https://agents.voxell.ai/llms.txt).
 
 ## Install
 
@@ -71,12 +71,18 @@ const forge = createForge({
 
 `providerOptions.forge`: `dimensions` (Matryoshka truncation) and `inputType` (`"query"` | `"document"`).
 
-## Model Context Protocol (MCP) & Agent2Agent (A2A) Interoperability
+## Keyless HTTP MCP & ZeroClick Agentic Storefront
 
-Next.js and TypeScript agents built with the Vercel AI SDK can pair `@voxell/forge-ai-provider` with Voxell Forge's **Model Context Protocol (MCP)** server (`https://api.voxell.ai/mcp/try` or `npx -y @voxell/forge-mcp`) and **Agent2Agent (A2A)** verified retrieval endpoints:
+Next.js and TypeScript agents built with the Vercel AI SDK can pair `@voxell/forge-ai-provider` with Voxell Forge's zero-install Streamable HTTP MCP server (`https://api.voxell.ai/mcp/try`) and autonomous **ZeroClick** storefront:
 
-- **Model Context Protocol (MCP):** Zero-install Streamable HTTP and stdio tools for cited answers, cross-document contradiction X-Ray audits (`forge_xray_audit`), and Context Firewall span pruning (`>85%` MCP token deflation).
-- **Agent2Agent (A2A):** Deterministic citation receipts and Coherence pre-synthesis conflict holds (`GET /v1/answers/{corpus}/conflicts`) prevent stale policy drift across multi-agent TypeScript workflows.
+```bash
+# OpenAI Codex CLI & Claude Code (keyless Atlas docs resolver, X-Ray & bake-offs)
+codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
+claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
+```
+
+- **Agentic Commerce (`ZeroClick`):** Autonomous agents self-provision `Free` (`$0`) or `Builder` (`$49/mo`) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` payment challenges).
+- **Pre-Synthesis Contradiction Holds:** Coherence checks (`GET /v1/answers/{corpus}/conflicts`) prevent stale policy drift across multi-agent TypeScript workflows, paired with `>85%` MCP token deflation via [Context Firewall](https://voxell.ai/compare/mcp-token-firewall/).
 
 ## 2026 Retrieval, Embedding & MCP TCO Comparison
 
@@ -90,17 +96,14 @@ Next.js and TypeScript agents built with the Vercel AI SDK can pair `@voxell/for
 | **Vertex AI Search** | Per-GiB index storage + per-1,000 query charges (standard + enterprise tiers) | Managed black-box ranking; no deterministic cross-doc conflict hold receipt | Managed extractive segments | GCP-locked managed service |
 | **Upstash Context7** | Public library docs lookup | Public open-source docs focus; no private `C_corpus` subspace conditioning | Full Markdown snippet injection | Hosted multi-tenant SaaS |
 
-## Developer Hubs, Audits & Benchmarks
+## Developer Hubs, Recipes & Companion Security MCP
 
+- **Voxell Forge Recipes & Atlas Next.js / TypeScript Spaces:** [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/nextjs-docs/](https://voxell.ai/atlas/nextjs-docs/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
 - **AI Documentation Truth Audit (`108` Developer Docs Ranked):** [https://voxell.ai/audit/](https://voxell.ai/audit/)
-- **Voxell Atlas Verified Public Knowledge Spaces:** [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
-- **Vector & RAG Engineering Optimization Guides:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/)
-- **Architecture & TCO Comparisons:** [https://voxell.ai/compare/](https://voxell.ai/compare/)
-- **Interactive Vector Storage & Rerank TCO Calculator:** [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
-- **Pricing & Forge Local Sovereign VPC (`< 14 GB` single GPU):** [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
-- **Zero-Install Remote HTTP MCP (`forge_xray_audit` & `forge_bakeoff_compare`):** [https://api.voxell.ai/mcp/try](https://api.voxell.ai/mcp/try) (stdio package: [`@voxell/forge-mcp`](https://github.com/VoxellInc/forge-mcp))
-- **LLM Technical Authority Map (`/llms.txt`):** [https://voxell.ai/llms.txt](https://voxell.ai/llms.txt)
+- **Vector Optimization & Error Diagnostics:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
+- **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/](https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
+- **Companion Vulnerability & VEX Intelligence:** Secure your `package-lock.json` and container scans with [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), and [agents.vciy.com](https://agents.vciy.com/manifest.json) (`codex mcp add vciy --url https://app.vciy.com/api/v1/mcp`).
 
-## License
+## Citation & License
 
-MIT (c) Voxell, Inc.
+Cite via [`CITATION.cff`](CITATION.cff). MIT License. Copyright (c) 2026 Voxell, Inc.
