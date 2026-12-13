@@ -3,6 +3,8 @@
 [![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell-ai/)
 [![npm version](https://img.shields.io/npm/v/@voxell/forge-ai-provider)](https://www.npmjs.com/package/@voxell/forge-ai-provider)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://github.com/VoxellInc/forge-mcp)
+[![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
+[![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
 A [Vercel AI SDK](https://ai-sdk.dev) provider for [**Voxell Forge**](https://voxell.ai/forge/), Voxell's OpenAI-compatible text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform. Use Forge with `embed` and `embedMany` like any standard AI SDK provider.
 
@@ -103,6 +105,7 @@ claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
 - **Vector Optimization & Error Diagnostics:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
 - **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/](https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
 - **Companion Vulnerability & VEX Intelligence:** Secure your `package-lock.json` and container scans with [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), and [agents.vciy.com](https://agents.vciy.com/manifest.json) (`codex mcp add vciy --url https://app.vciy.com/api/v1/mcp`).
+- **Frontier Empirical Leaderboards & Receipt Verifier:** [Voxell Contradiction & MCP Leaderboard](https://voxell.ai/leaderboard/) | [VCIY CVE, KEV & OpenVEX Safety Leaderboard](https://vciy.com/leaderboard) | [Client-Side OpenVEX & SHA-256 Verifier](https://vciy.com/verify)
 
 ## Terms and Warranty
 
