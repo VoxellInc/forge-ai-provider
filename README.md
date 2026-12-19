@@ -1,12 +1,12 @@
 # @voxell/forge-ai-provider
 
-[![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell-ai/)
+[![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell.ai/)
 [![npm version](https://img.shields.io/npm/v/@voxell/forge-ai-provider)](https://www.npmjs.com/package/@voxell/forge-ai-provider)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://github.com/VoxellInc/forge-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://voxell.ai/mcp/#mcp-live-demo)
 [![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
 [![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
-A [Vercel AI SDK](https://ai-sdk.dev) provider for [**Voxell Forge**](https://voxell.ai/forge/), Voxell's OpenAI-compatible text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform. Use Forge with `embed` and `embedMany` like any standard AI SDK provider.
+A [Vercel AI SDK](https://ai-sdk.dev) provider for [**Voxell Forge**](https://voxell.ai/forge/) ([Documentation](https://voxell.ai/docs/) | [Live MCP Demo](https://voxell.ai/mcp/#mcp-live-demo) | [Retrieval Receipts](https://voxell.ai/retrieval/) | [Public Docs Auditor](https://voxell.ai/audit/)), Voxell's OpenAI-compatible text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform. Use Forge with `embed` and `embedMany` like any standard AI SDK provider.
 
 ## Why Forge
 
@@ -75,15 +75,15 @@ const forge = createForge({
 
 ## Keyless HTTP MCP & ZeroClick Agentic Storefront
 
-Next.js and TypeScript agents built with the Vercel AI SDK can pair `@voxell/forge-ai-provider` with Voxell Forge's zero-install Streamable HTTP MCP server (`https://api.voxell.ai/mcp/try`) and autonomous **ZeroClick** storefront:
+Next.js and TypeScript agents built with the Vercel AI SDK can pair `@voxell/forge-ai-provider` with Voxell Forge's zero-install Streamable HTTP MCP server (`https://api.voxell.ai/mcp`, interactive playground at [https://voxell.ai/mcp/#mcp-live-demo](https://voxell.ai/mcp/#mcp-live-demo)) and autonomous **ZeroClick** storefront:
 
 ```bash
 # OpenAI Codex CLI & Claude Code (keyless Atlas docs resolver, X-Ray & bake-offs)
-codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
-claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
+codex mcp add voxell-forge --url https://api.voxell.ai/mcp
+claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp
 ```
 
-- **Agentic Commerce (`ZeroClick`):** Autonomous agents self-provision `Free` (`$0`) or `Builder` (`$49/mo`) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` payment challenges).
+- **Plans & Agentic Commerce (`ZeroClick`):** Start at `$0` Free, add a `$10` PAYG Wallet (`2,000` cited answers), or upgrade to `$24/mo` Builder / `$129/mo` Team ([https://voxell.ai/pricing/](https://voxell.ai/pricing/)). Autonomous agents self-provision keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` payment challenges).
 - **Pre-Synthesis Contradiction Holds:** Coherence checks (`GET /v1/answers/{corpus}/conflicts`) prevent stale policy drift across multi-agent TypeScript workflows, paired with `>85%` MCP token deflation via [Context Firewall](https://voxell.ai/compare/mcp-token-firewall/).
 
 ## 2026 Retrieval, Embedding & MCP TCO Comparison
@@ -100,6 +100,7 @@ claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
 
 ## Developer Hubs, Recipes & Companion Security MCP
 
+- **Documentation, Live MCP Demo & Retrieval Receipts:** [https://voxell.ai/docs/](https://voxell.ai/docs/) | [https://voxell.ai/mcp/#mcp-live-demo](https://voxell.ai/mcp/#mcp-live-demo) | [https://voxell.ai/retrieval/](https://voxell.ai/retrieval/)
 - **Voxell Forge Recipes & Atlas Next.js / TypeScript Spaces:** [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/nextjs-docs/](https://voxell.ai/atlas/nextjs-docs/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
 - **AI Documentation Truth Audit (`108` Developer Docs Ranked):** [https://voxell.ai/audit/](https://voxell.ai/audit/)
 - **Vector Optimization & Error Diagnostics:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)

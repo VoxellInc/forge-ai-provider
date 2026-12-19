@@ -1,7 +1,7 @@
 {
   "name": "@voxell/forge-ai-provider",
-  "version": "0.1.1",
-  "description": "Vercel AI SDK provider for Forge, Voxell's hosted text-embedding API (turbo, pro, ultra tiers, Matryoshka dims). Ultra runs Ingot-8B-R3, to our knowledge the #1 English embedding model developed in the US when MTEB published its June 2026 results.",
+  "version": "0.1.2",
+  "description": "Vercel AI SDK provider for Voxell Forge text-embedding, Matryoshka truncation, neural reranking, and Streamable HTTP MCP (turbo and pro tiers).",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -20,6 +20,9 @@
     "text-embedding",
     "forge",
     "voxell",
+    "mcp",
+    "model-context-protocol",
+    "matryoshka",
     "provider",
     "rag"
   ],
@@ -28,8 +31,10 @@
     "type": "git",
     "url": "git+https://github.com/VoxellInc/forge-ai-provider.git"
   },
-  "homepage": "https://github.com/VoxellInc/forge-ai-provider#readme",
-  "bugs": "https://github.com/VoxellInc/forge-ai-provider/issues",
+  "homepage": "https://voxell.ai/docs/",
+  "bugs": {
+    "url": "https://github.com/VoxellInc/forge-ai-provider/issues"
+  },
   "publishConfig": {
     "access": "public"
   },
